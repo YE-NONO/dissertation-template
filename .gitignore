@@ -1,0 +1,17 @@
+# Keep the emblem and locally compiled dissertation out of the repository.
+/E-C.png
+/dissertation.pdf
+.DS_Store
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
