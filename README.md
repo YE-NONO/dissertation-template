@@ -2,7 +2,7 @@
 
 I made this **unofficial LaTeX template** from my own doctoral dissertation at Kyoto University's [Graduate School of Global Environmental Studies (GSGES)](https://www.ges.kyoto-u.ac.jp/en/). Other graduate schools may have different requirements.
 
-To create your own copy on GitHub, click **Use this template** above the file list and select **Create a new repository**.
+Click **[Use this template](https://github.com/new?template_owner=YE-NONO&template_name=dissertation-template)** to create your own copy on GitHub.
 
 > I prepared this template for my own use and share it freely for reference, but I take no responsibility for any errors or problems arising from its use.
 
