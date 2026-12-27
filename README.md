@@ -2,6 +2,8 @@
 
 I made this **unofficial LaTeX template** from my own doctoral dissertation at Kyoto University's [Graduate School of Global Environmental Studies (GSGES)](https://www.ges.kyoto-u.ac.jp/en/). Other graduate schools may have different requirements.
 
+> I prepared this template for my own use and share it freely for reference, but I take no responsibility for any errors or problems arising from its use.
+
 The three-study structure and two-sided, 165 × 242 mm pages reflect my dissertation. Check the current GSGES instructions for your program and submission year before using this layout.
 
 **[View the sample PDF](sample.pdf)** to see the finished layout with the Kyoto University emblem. The editable template uses a graduation cap by default.
