@@ -1,0 +1,20 @@
+\ProvidesPackage{SSEThesisPreamble}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{babel,csquotes}
+\RequirePackage[cmintegrals,cmbraces]{newtxmath}
+\RequirePackage{ebgaramond-maths,avant}
+\RequirePackage[tracking=true,letterspace=75]{microtype}
+\RequirePackage{graphicx}
+\RequirePackage[
+  backend=biber,style=authoryear-comp,natbib=true,
+  giveninits=true,uniquename=false,dashed=false,useprefix=true,
+  maxcitenames=2,mincitenames=1,maxbibnames=4,minbibnames=1,
+  sorting=nyt,sortcites=true,sortlocale=en_US,date=year,
+  doi=false,url=false,isbn=false,eprint=false
+]{biblatex}
+\setlength{\bibitemsep}{0.5\baselineskip}
+\AtDataInput{\csgdef{hasrefs\therefsection}{}}
+\newcommand{\printreferences}[2][]{%
+  \ifcsdef{hasrefs\therefsection}{\printbibliography[heading=#2]}{#1}%
+}
+\RequirePackage[hidelinks,bookmarksnumbered,bookmarksopen,pdfusetitle]{hyperref}

@@ -1,0 +1,76 @@
+% Unofficial doctoral dissertation template for Kyoto University GSGES.
+\documentclass[11pt,twoside,openany,american]{memoir}
+\usepackage{SSEThesisPreamble}
+\usepackage{SSEThesisLayout}
+\addbibresource{chapters/bibliography.bib}
+
+% Fill in the fields below. Leave the subtitle or dedication empty to omit it.
+\title{[Dissertation title]}
+\author{Name}
+\newcommand{\thesissubtitle}{[Subtitle]}
+\newcommand{\supervisorname}{Professor [Supervisor name]}
+\newcommand{\supervisorline}{Supervised by \supervisorname}
+\newcommand{\submissionyear}{[Year]}
+\newcommand{\degreeinfo}{%
+  A dissertation submitted for the degree of\par
+  Doctor of Global Environmental Studies\par
+  Graduate School of Global Environmental Studies (GSGES)\par
+  Kyoto University, \submissionyear}
+\newcommand{\copyrightline}{\textcopyright~[Copyright holder], \submissionyear}
+\newcommand{\keywordsline}{\emph{Keywords:} [Keyword 1], [Keyword 2], [Keyword 3]}
+\newcommand{\dedicationtext}{To [Name or dedication]}
+\newcommand{\ackdate}{[City], [Month Day, Year]}
+
+% In the chapter files, replace each entire \guide{...} command with your text.
+\newcommand{\guide}[1]{\noindent\textit{#1}\par}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{Foreword}
+\input{chapters/foreword}
+
+\chapter*{Acknowledgements}
+\input{chapters/acknowledgements}
+\begin{center}
+  \itshape\ackdate\par\smallskip\theauthor
+\end{center}
+
+\clearpage
+\begingroup
+  \linespread{0.9}\selectfont
+  \tableofcontents*
+\endgroup
+\mainmatter
+
+\begin{refsection}
+  \tocchapter{Introduction}
+  \input{chapters/introduction}
+  \clearpage
+  \nobibintoc
+  \printreferences{subbibliography}
+\end{refsection}
+
+\thesischapter{1}{[Title of Chapter 1]}
+\thesischapter{2}{[Title of Chapter 2]}
+\thesischapter{3}{[Title of Chapter 3]}
+
+\tocchapter{Conclusion}
+\input{chapters/conclusion}
+
+\tocchapter{References}
+\printreferences[\guide{Add entries to \texttt{chapters/bibliography.bib} and cite them in the text. The sources cited in the chapters and conclusion will appear here.}]{none}
+
+\appendix
+\renewcommand{\thetable}{\thechapter\arabic{table}}
+\tocchapter{Appendix}
+\settocdepth{part}
+\chapter{[Title of Appendix A]}
+\input{chapters/chapter1/appendix}
+\chapter{[Title of Appendix B]}
+\input{chapters/chapter2/appendix}
+\chapter{[Title of Appendix C]}
+\input{chapters/chapter3/appendix}
+\settocdepth{section}
+\end{document}

@@ -1,0 +1,111 @@
+\ProvidesPackage{SSEThesisLayout}
+
+% Page layout
+\setstocksize{242mm}{165mm}
+\settrimmedsize{242mm}{165mm}{*}
+\settrims{0pt}{0pt}
+\setlrmarginsandblock{20mm}{17.5mm}{*}
+\setulmarginsandblock{24mm}{27mm}{*}
+\setheadfoot{\onelineskip}{2\onelineskip}
+\setheaderspaces{15mm}{*}{*}
+\checkandfixthelayout[fixed]
+\setlength{\parindent}{2em}
+\setSingleSpace{1.1}
+\raggedbottom
+\feetatbottom
+\clubpenalty=9996
+\widowpenalty=9999
+
+\makepagestyle{thesis}
+\makeevenhead{thesis}{\sffamily\lsstyle\thepage}{}{}
+\makeoddhead{thesis}{}{}{\sffamily\lsstyle\thepage}
+\pagestyle{thesis}
+\aliaspagestyle{chapter}{empty}
+
+% Headings and captions
+\renewcommand{\chaptitlefont}{\sffamily\LARGE}
+\renewcommand{\chapnamefont}{\sffamily\huge}
+\renewcommand{\chapnumfont}{\chapnamefont}
+\renewcommand{\printchaptername}{\centering\chapnamefont\@chapapp}
+\renewcommand{\printchapternonum}{\centering\chapnamefont}
+\setlength{\beforechapskip}{4\onelineskip}
+\setlength{\midchapskip}{2\onelineskip}
+\setlength{\afterchapskip}{2\onelineskip}
+\setsecnumdepth{subsection}
+\setsecnumformat{\csname the#1\endcsname.\quad}
+\setsecheadstyle{\sffamily\Large\raggedright}
+\setsubsecheadstyle{\sffamily\large\raggedright}
+\setsubsubsecheadstyle{\sffamily\normalsize\raggedright}
+\setbeforesecskip{-3.5ex plus -1ex minus -0.4ex}
+\setaftersecskip{2ex plus 0.4ex}
+\setbeforesubsecskip{-2.8ex plus -1ex minus -0.4ex}
+\setaftersubsecskip{1.3ex plus 0.3ex}
+\setfloatadjustment{figure}{\centering}
+\setfloatadjustment{table}{\footnotesize\centering}
+\captionstyle[\centering]{\raggedright}
+\captiondelim{. }
+\captionnamefont{\normalsize\sffamily}
+\captiontitlefont{\normalsize\sffamily}
+
+% Chapter opening and abstract
+\renewcommand{\abstractnamefont}{\sffamily\large}
+\renewcommand{\abstracttextfont}{\normalfont\normalsize}
+\setlength{\absleftindent}{0pt}
+\setlength{\absrightindent}{0pt}
+\setlength{\absparindent}{0pt}
+\setlength{\abstitleskip}{0pt}
+
+\newcommand{\tocchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\thesischapter}[2]{%
+  \chapter{#2}
+  \vspace*{2\onelineskip}
+  \begin{abstract}
+    \input{chapters/chapter#1/abstract}
+  \end{abstract}
+  \clearpage
+  \input{chapters/chapter#1/mainmatter}
+}
+
+% Put an authorized E-C.png beside dissertation.tex to replace the cap.
+\IfFileExists{./E-C.png}
+  {\newcommand{\coverimage}{./E-C.png}}
+  {\newcommand{\coverimage}{./logo-placeholder.pdf}}
+
+% Cover and degree page
+\renewcommand{\maketitle}{%
+  \thispagestyle{empty}
+  \vspace*{4\onelineskip}
+  \begin{center}
+    {\huge\sffamily\thetitle\par}
+    \vspace*{2\onelineskip}
+    {\Large\sffamily\thesissubtitle\par}
+    \vspace*{8\onelineskip}
+    {\Large\sffamily\theauthor\par}
+    \vspace*{2\onelineskip}
+    {\Large\sffamily\supervisorline\par}
+    \vfill
+    \includegraphics[width=2.88cm]{\coverimage}
+  \end{center}
+  \clearpage
+  \thispagestyle{empty}
+  \noindent
+  \begin{minipage}{2.9cm}
+    \includegraphics[width=2.4cm]{\coverimage}
+  \end{minipage}%
+  \begin{minipage}{\dimexpr\linewidth-2.9cm}
+    \raggedright\degreeinfo
+  \end{minipage}
+  \vfill
+  \begin{flushleft}
+    \thetitle\par
+    \thesissubtitle\par
+    \copyrightline\par\bigskip
+    \keywordsline
+  \end{flushleft}
+  \ifdefempty{\dedicationtext}{}{%
+    \cleardoublepage
+    \thispagestyle{empty}
+    \vspace*{45mm}
+    \begin{center}\itshape\dedicationtext\end{center}
+  }
+}
