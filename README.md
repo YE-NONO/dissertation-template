@@ -1,19 +1,20 @@
 # Kyoto University GSGES Doctoral Dissertation Template
 
-I made this **unofficial LaTeX template** from my own doctoral dissertation at Kyoto University's [Graduate School of Global Environmental Studies (GSGES)](https://www.ges.kyoto-u.ac.jp/en/). Other graduate schools may have different requirements.
+**[Download ZIP](https://github.com/YE-NONO/dissertation-template/archive/refs/heads/main.zip)** (no GitHub account needed) · [Preview PDF](sample.pdf)
 
-Click **[Use this template](https://github.com/new?template_owner=YE-NONO&template_name=dissertation-template)** to create your own copy on GitHub.
+I made this **unofficial LaTeX template** from my own doctoral dissertation at Kyoto University's [Graduate School of Global Environmental Studies (GSGES)](https://www.ges.kyoto-u.ac.jp/en/). Other graduate schools may have different requirements.
 
 > I prepared this template for my own use and share it freely for reference, but I take no responsibility for any errors or problems arising from its use.
 
 The three-study structure and two-sided, 165 × 242 mm pages reflect my dissertation. Check the current GSGES instructions for your program and submission year before using this layout.
 
-**[View the sample PDF](sample.pdf)** to see the finished layout with the Kyoto University emblem. The editable template uses a graduation cap by default.
+The sample PDF shows the Kyoto University emblem. The editable template uses a graduation cap by default.
 
 ## Getting started
 
-- **Overleaf** – Upload the ZIP as a new project, set `dissertation.tex` as the main document and select pdfLaTeX.
-- **Local build** – Run `latexmk -pdf dissertation.tex` from the project folder with pdfLaTeX and Biber installed.
+- **Overleaf** — Choose [New project → Existing project (.zip)](https://docs.overleaf.com/managing-projects-and-files/uploading-a-project) and upload the ZIP. If Overleaf keeps the outer folder, move its contents to the project root. Set `dissertation.tex` as the main document and select **pdfLaTeX**.
+- **VS Code** — Unzip the download and open the folder containing `dissertation.tex`. With pdfLaTeX and Biber installed, run `latexmk -pdf dissertation.tex` in the integrated terminal.
+- **GitHub** — Click **[Use this template](https://github.com/new?template_owner=YE-NONO&template_name=dissertation-template)** to create your own repository.
 
 ## Replacing the graduation cap
 
